@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Учитель информатики — Интерактивные тренажёры</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      color: var(--text);
+      margin: 0;
+      padding: 32px 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .container {
+      width: 100%;
+      max-width: 800px;
+    }
+    .header-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07);
+      margin-bottom: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: #1e1b4b;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+    .topic-section {
+      margin-bottom: 28px;
+    }
+    .topic-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-left: 4px;
+    }
+    .topic-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 0;
+    }
+    .topic-count {
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 620px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .tool-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 20px -5px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tool-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -5px rgba(79, 70, 229, 0.12);
+      border-color: #c7d2fe;
+    }
+    .tool-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #0f172a;
+    }
+    .tool-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.48;
+      margin: 0 0 18px;
+    }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.6;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(203, 213, 225, 0.7);
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header-card">
+    <div class="badge">Информатика</div>
+    <h1>Учитель информатики</h1>
+    <p class="subtitle">
+      Интерактивные тренажёры и учебные материалы по разным темам курса информатики. Выберите нужный раздел ниже.
+    </p>
+  </div>
+
+  <!-- РАЗДЕЛ: АЛГЕБРА ЛОГИКИ -->
+  <section class="topic-section">
+    <div class="topic-header">
+      <h2 class="topic-title">Алгебра логики</h2>
+      <span class="topic-count">2 тренажёра</span>
+    </div>
+
+    <div class="grid">
+      <div class="tool-card">
+        <div>
+          <div class="tool-tag">Тренажёр</div>
+          <h3>Таблицы истинности</h3>
+          <p class="tool-desc">
+            Построение таблиц истинности для логических выражений с 2 и 3 переменными (инверсия, конъюнкция, дизъюнкция).
+          </p>
+        </div>
+        <a class="btn" href="/truth-tables/">Открыть тренажёр →</a>
+      </div>
+
+      <div class="tool-card">
+        <div>
+          <div class="tool-tag">Тренажёр</div>
+          <h3>Логические схемы (ГОСТ)</h3>
+          <p class="tool-desc">
+            Работа с базовыми логическими элементами (&amp;, 1, инвертор): вычисление сигнала на выходе, поиск входов и сборка схем по формуле.
+          </p>
+        </div>
+        <a class="btn" href="logic-gates/">Открыть тренажёр →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Чтобы добавить новый раздел в будущем, скопируйте блок <section class="topic-section">...</section> выше -->
+
+  <div class="footer">
+    Учебные материалы и онлайн-тренажёры для школьников<br>
+    © 2026 Учитель информатики. Все права защищены. Копирование материалов допускается только с указанием ссылки на источник.
+  </div>
+</div>
+</body>
+</html>
